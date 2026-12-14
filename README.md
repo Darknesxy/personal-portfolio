@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+<!-- Animated Typing Header -->
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=32&pause=1000&color=F5F2ED&background=0B0B0B00&center=true&vCenter=true&width=700&lines=Personal+Portfolio+Website;Built+with+Next.js+16+%26+Framer+Motion;Obsidian+Black+%E2%80%A2+Crimson+Red+%E2%80%A2+Off-White" alt="Typing SVG" />
 
-First, run the development server:
+<p align="center">
+  A modern, mobile-first personal portfolio crafted for freelancers &amp; teenlancers to showcase skills, projects, and convert visitors into internships or freelance clients.
+</p>
+
+<!-- Badges -->
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-0B0B0B?style=for-the-badge&logo=nextdotjs&logoColor=F5F2ED" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-0B0B0B?style=for-the-badge&logo=react&logoColor=8B0D1A" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-0B0B0B?style=for-the-badge&logo=typescript&logoColor=F5F2ED" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-0B0B0B?style=for-the-badge&logo=tailwindcss&logoColor=8B0D1A" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Framer_Motion-Animated-8B0D1A?style=for-the-badge&logo=framer&logoColor=F5F2ED" alt="Framer Motion" />
+</p>
+
+</div>
+
+---
+
+## 🎨 Color Palette
+
+| Color | Hex | Usage |
+| :--- | :--- | :--- |
+| **Obsidian Black** | `#0B0B0B` | Primary background & dark surfaces |
+| **Crimson Red** | `#8B0D1A` | Accents, CTAs, hover states, & highlights |
+| **Warm Off-White** | `#F5F2ED` | Primary text & high-contrast elements |
+
+---
+
+## ✨ Features
+
+- **Smooth 60fps Animations:** Powered by Framer Motion (`ScrollProgress`, floating hero showcase, `TechMarquee`, and `whileInView` reveals).
+- **Interactive Project Filtering:** Filter projects by category (`All`, `Web App`, `Landing Page`, `UI/UX`) with smooth layout transitions.
+- **Mobile-First & Responsive:** Clean hamburger drawer, responsive grids, and touch-friendly buttons across phone, tablet, and desktop.
+- **Spotlight Cursor:** Subtle radial crimson glow following the cursor on desktop.
+- **Easy Customization:** Edit a single file (`src/data/portfolio.ts`) to update your name, bio, skills, projects, and links.
+
+---
+
+## 🚀 Getting Started
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Darknesxy/personal-portfolio.git
+
+# 2. Navigate into the folder
+cd personal-portfolio
+
+# 3. Install dependencies
+npm install
+
+# 4. Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see it live.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── globals.css        # 3-color theme & custom scrollbar
+│   ├── layout.tsx         # Google Fonts (Space Grotesk & Plus Jakarta Sans)
+│   └── page.tsx           # Main portfolio page
+├── components/
+│   ├── Navbar.tsx         # Sticky navbar + mobile drawer
+│   ├── ScrollProgress.tsx # Top crimson scroll progress bar
+│   ├── SpotlightCursor.tsx# Desktop radial cursor glow
+│   ├── Hero.tsx           # Hero section + floating showcase card
+│   ├── TechMarquee.tsx    # Infinite scrolling tech strip
+│   ├── About.tsx          # Bio & key stats
+│   ├── Skills.tsx         # Categorized tech stack
+│   ├── Projects.tsx       # Filterable project cards
+│   ├── Services.tsx       # Freelance & internship services
+│   ├── Testimonials.tsx   # Client feedback cards
+│   ├── Contact.tsx        # Interactive contact form & socials
+│   └── Footer.tsx         # Clean footer with back-to-top
+└── data/
+    └── portfolio.ts       # Centralized portfolio content
+```
