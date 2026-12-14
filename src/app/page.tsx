@@ -4,6 +4,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import SpotlightCursor from "@/components/SpotlightCursor";
 import Hero from "@/components/Hero";
 import TechMarquee from "@/components/TechMarquee";
+import BentoShowcase from "@/components/BentoShowcase";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
@@ -23,6 +24,7 @@ export default function Home() {
       <main className="flex-1 relative z-10">
         <Hero />
         <TechMarquee />
+        <BentoShowcase />
         <About />
         <Skills />
         <Projects />

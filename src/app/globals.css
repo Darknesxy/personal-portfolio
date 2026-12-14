@@ -26,6 +26,11 @@ html {
 
 body {
   background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(139, 13, 26, 0.08), transparent 55%),
+    linear-gradient(to right, rgba(245, 242, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 237, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
   color: var(--text-offwhite);
   font-family: var(--font-jakarta), system-ui, sans-serif;
   overflow-x: hidden;
