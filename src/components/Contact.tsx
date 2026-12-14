@@ -7,17 +7,33 @@ import { portfolioData } from "@/data/portfolio";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setMessage("");
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error("Failed to send message.");
+      setSubmitted(true);
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -167,11 +183,16 @@ export default function Contact() {
                     />
                   </div>
 
+                  {error && (
+                    <p className="text-sm text-[#8B0D1A] font-medium">{error}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#8B0D1A] hover:bg-[#A61120] text-[#F5F2ED] font-semibold text-sm sm:text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    disabled={loading}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#8B0D1A] hover:bg-[#A61120] disabled:opacity-60 text-[#F5F2ED] font-semibold text-sm sm:text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
-                    Send Message
+                    {loading ? "Sending..." : "Send Message"}
                     <Send className="w-4 h-4" />
                   </button>
                 </form>

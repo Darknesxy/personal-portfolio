@@ -71,6 +71,30 @@ export default function Projects() {
                 className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-[#F5F2ED]/10 bg-[#F5F2ED]/[0.02] hover:border-[#8B0D1A]/70 transition-all duration-300 cursor-pointer"
               >
                 <div>
+                  {/* Visual Browser Mockup Preview */}
+                  <div className="mb-5 rounded-xl border border-[#F5F2ED]/10 bg-[#0B0B0B] overflow-hidden">
+                    <div className="flex items-center justify-between px-3.5 py-2 border-b border-[#F5F2ED]/10 bg-[#F5F2ED]/[0.03]">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#8B0D1A]" />
+                        <span className="w-2 h-2 rounded-full bg-[#F5F2ED]/20" />
+                        <span className="w-2 h-2 rounded-full bg-[#F5F2ED]/20" />
+                      </div>
+                      <span className="text-[10px] font-mono text-[#F5F2ED]/40">
+                        {project.id}.app
+                      </span>
+                    </div>
+                    <div className="p-4 h-28 flex flex-col justify-between bg-gradient-to-br from-[#8B0D1A]/15 via-[#0B0B0B] to-[#0B0B0B] group-hover:from-[#8B0D1A]/25 transition-colors">
+                      <div className="flex items-center justify-between">
+                        <div className="h-2.5 w-20 rounded-full bg-[#F5F2ED]/20" />
+                        <div className="h-5 w-14 rounded-full bg-[#8B0D1A]/40 border border-[#8B0D1A]/60" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <div className="h-3 w-3/4 rounded-full bg-[#F5F2ED]/15" />
+                        <div className="h-2 w-1/2 rounded-full bg-[#F5F2ED]/10" />
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#8B0D1A]">
                       {project.category}
